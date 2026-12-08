@@ -681,6 +681,44 @@ body.row-dragmode .bar,body.row-dragmode .anchor{pointer-events:none}
   :root{--sidebar:210px;--namew:200px}
   #search{width:130px} #mood{display:none}
 }
+
+/* ═══ FROSTED GLASS ═══ */
+:root{--blur:blur(18px) saturate(150%)}
+:root[data-theme="dark"]{--glass:rgba(31,35,42,.55);--glass2:rgba(39,44,52,.48);--glassS:rgba(31,35,42,.80);--glassline:rgba(255,255,255,.09)}
+:root[data-theme="light"]{--glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.46);--glassS:rgba(255,255,255,.84);--glassline:rgba(20,30,50,.08)}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 8% 6%, color-mix(in srgb, var(--ac) 26%, transparent), transparent 62%),
+    radial-gradient(820px 680px at 94% 96%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 60%),
+    radial-gradient(640px 480px at 60% 40%, color-mix(in srgb, var(--ac2) 10%, transparent), transparent 70%),
+    var(--bg);
+}
+#top,#side,#boardhead,#thead,#panel,.modal{
+  background:var(--glass)!important;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border-color:var(--glassline)!important;
+}
+#top{border-bottom:1px solid var(--glassline)!important}
+#side{border-right:1px solid var(--glassline)!important}
+#boardhead{border-bottom:1px solid var(--glassline)!important}
+#thead{border-bottom:1px solid var(--glassline)!important}
+#panel{border-left:1px solid var(--glassline)!important}
+.wk-card{
+  background:var(--glass2);
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border-color:var(--glassline);
+}
+.wk-card:hover{background:var(--glass)}
+.th-name,.th-lane,
+.projrow .nm,.projrow .lane,.secrow .nm,.secrow .lane,
+.taskrow .nm,.taskrow .lane,.blockrow,.addrow .nm,.addrow .lane{
+  background-color:var(--glassS);
+}
+.ovl{background:rgba(6,8,12,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kpi,.stat,.wk-stat{
+  background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+}
 </style>
 
 </head>
