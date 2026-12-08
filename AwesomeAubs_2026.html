@@ -16,7 +16,7 @@
   --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px; --sp6:32px;
   --ff:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   --fast:.12s cubic-bezier(.4,0,.2,1);
-  --txs:1;
+  --txs:1.2;
   --sidebar:260px; --panel:420px; --rowh:calc(34px * var(--txs)); --namew:300px;
   /* risk colours — the ONLY hues on the board */
   --over:#E5484D; --over-bg:rgba(229,72,77,.14);
@@ -967,7 +967,7 @@ let selId = null;             // selected task id
 let searchQ = '', zi = 2, filterFlag = false, filterDone = false;
 let EDITOR = localStorage.getItem(LS_WHO) || '';
 let undoStack = [], _init = false;
-let txs = 1;                       // text scale, 0.85 – 1.5
+let txs = 1.2;                     // text scale, 0.85 – 1.5 (default bumped to 1.2)
 
 /* Text size. Everything is sized off --txs, and the two fixed widths
    the layout depends on are recomputed to match. */
@@ -1175,7 +1175,7 @@ function save(){
   save._t = setTimeout(cloudSave, 1400);
 }
 function saveUI(){
-  try{ localStorage.setItem(LS_UI, JSON.stringify({zi,active,filterDone,filterFlag,txs,
+  try{ localStorage.setItem(LS_UI, JSON.stringify({zi,active,filterDone,filterFlag,txs,tv:2,
        view:curView, theme:document.documentElement.dataset.theme})); }catch(e){}
 }
 /* keep one snapshot per calendar day, last 14 */
@@ -1202,7 +1202,7 @@ function loadUI(){
   try{
     const o = JSON.parse(localStorage.getItem(LS_UI)||'{}');
     if(typeof o.zi==='number') zi=o.zi;
-    if(typeof o.txs==='number' && o.txs>=0.8 && o.txs<=1.6) txs=o.txs;
+    if(o.tv===2 && typeof o.txs==='number' && o.txs>=0.8 && o.txs<=1.6) txs=o.txs;
     if(o.active) active=o.active;
     filterDone=!!o.filterDone; filterFlag=!!o.filterFlag;
     if(o.theme) document.documentElement.dataset.theme=o.theme;
