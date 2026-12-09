@@ -748,6 +748,35 @@ body::before{
 .logitem{background:rgba(255,255,255,.3);border-left:2px solid var(--ac)}
 #pfoot{padding:14px 20px;gap:10px;background:transparent;border-top:1px solid var(--glassline)}
 #pfoot .btn{border-radius:10px}
+
+/* ═══ PANEL — centred dialog with dark text on a light frosted card ═══ */
+#panel{
+  position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  width:min(600px,92vw)!important;max-height:86vh!important;border-radius:22px!important;
+  transform:translate(-50%,-50%) scale(.97)!important;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease!important;
+  box-shadow:0 0 0 100vmax rgba(0,0,0,.28),0 24px 60px rgba(0,0,0,.35)!important;
+  background:rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(28px) saturate(170%)!important;backdrop-filter:blur(28px) saturate(170%)!important;
+  border:1px solid rgba(255,255,255,.75)!important;overflow:hidden;color:#000;
+  --tx:#000;--tx2:#000;--tx3:#1a1a1a;--s1:#fff;--s2:#f3f3f6;--s3:#e9e9ee;--s4:#dfdfe6;--line:rgba(0,0,0,.12);--line2:rgba(0,0,0,.22);
+}
+#panel.open{transform:translate(-50%,-50%) scale(1)!important;opacity:1;pointer-events:auto}
+#panel #pbody{min-height:0;flex:1}
+#panel #ph .t{color:#000}
+#panel .psec{background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.7)}
+#panel .psec>h4,#panel .hint,#panel .pstat{color:#1a1a1a}
+#panel .fld label{color:#000}
+#panel .fld input,#panel .fld textarea,#panel .fld select{background:rgba(255,255,255,.7);color:#000;border:1px solid rgba(0,0,0,.2)}
+#panel .fld input:focus,#panel .fld textarea:focus{background:#fff;border-color:#0a84ff}
+#panel .logitem{background:rgba(255,255,255,.45);color:#000}
+#panel .ps{color:#000}
+#panel .ps.cur b{color:#000}
+#panel .pn{background:rgba(255,255,255,.9)}
+#panel .btn{color:#000;background:#e9e9ee;border-color:rgba(0,0,0,.12)}
+#panel .btn.prim{color:#fff;background:#0a84ff;border-color:#0a84ff}
+#panel .btn.dgr{color:#fff;background:#ff453a;border-color:#ff453a}
+#panel .ps.on .pn{background:#0a84ff;border-color:#0a84ff;color:#fff}
+#panel .ps.cur .pn{box-shadow:0 0 0 4px rgba(10,132,255,.25)}
 </style>
 
 </head>
