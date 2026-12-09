@@ -721,6 +721,95 @@ body::before{
 }
 </style>
 
+<style id="vt-look">
+/* ═══ HYUNDAI MARKETING LOOK — shared with Vehicle Tracker: deep glass, hairlines, pills, calm colour ═══ */
+:root{--cy:#00AAD2;--pill:999px;--r1:5px;--r2:10px;--r3:14px;--r4:20px}
+:root[data-theme="dark"]{
+  --bg:#05080f;--s1:#0b111c;--s2:#101828;--s3:#17213a;--s4:#1f2b47;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.17);
+  --tx:#e9eef7;--tx2:#b4bfd3;--tx3:#7d8aa3;
+  --barbg:#3a475f;--grid:rgba(255,255,255,.045);--gridM:rgba(255,255,255,.14);--wknd:rgba(255,255,255,.022);
+  --glass:rgba(10,16,28,.62);--glass2:rgba(255,255,255,.035);--glassS:rgba(8,13,23,.88);--glassline:rgba(255,255,255,.08);
+  --shadow:0 24px 70px rgba(0,0,0,.55);--shadow-s:0 2px 10px rgba(0,0,0,.4)}
+:root{--blur:blur(22px) saturate(160%)}
+:root[data-theme="dark"] body::before{background:
+  radial-gradient(1200px 600px at 80% -10%,rgba(13,42,74,.55),transparent),
+  radial-gradient(900px 500px at -10% 110%,rgba(27,42,74,.45),transparent),var(--bg)}
+body{letter-spacing:.005em}
+/* top bar */
+.vtabs{border-radius:var(--pill);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:3px}
+.vtab{border-radius:var(--pill);padding:5px 16px}
+.vtab.on{background:var(--cy);color:#00202b;box-shadow:0 2px 10px rgba(0,170,210,.35)}
+.vtab .cnt{background:rgba(248,113,113,.18);color:#f87171}
+.vtab.on .cnt{background:rgba(0,32,43,.25);color:#00202b}
+#search,#sbsearch{border-radius:var(--pill);background:rgba(255,255,255,.03);padding-left:15px}
+#search:focus,#sbsearch:focus{border-color:rgba(0,170,210,.6);box-shadow:0 0 0 3px rgba(0,170,210,.12)}
+.tbtn{border-radius:var(--pill)}
+.tbtn.undo{background:transparent}
+.tbtn.prim{background:rgba(0,170,210,.12);color:var(--cy);border-color:rgba(0,170,210,.5)}
+.tbtn.prim:hover{background:rgba(0,170,210,.22)}
+.tbtn.chk.due{background:rgba(248,113,113,.14);color:#f87171;border-color:rgba(248,113,113,.55)}
+.tbtn.chk.due:hover{background:rgba(248,113,113,.24);color:#f87171}
+.divider{opacity:.5}
+#syncpill,#whopill{border-radius:var(--pill)}
+/* sidebar */
+.sb-all,.sb-item{border-radius:12px}
+.sb-all.on,.sb-item.on{background:rgba(255,255,255,.06);box-shadow:inset 2px 0 0 var(--cy)}
+.sb-tier,.th-name,.wk-gh,.wk-sub{letter-spacing:.16em}
+.sb-tier{font-size:calc(10px*var(--txs));text-transform:uppercase;font-weight:600}
+.flagpill{border-radius:var(--pill)}
+.flagpill:not(.muted){background:rgba(248,113,113,.16);color:#f87171}
+.flagpill.due{background:rgba(255,182,18,.16);color:#FFB612}
+/* this week */
+.wk-h1{font-weight:300;letter-spacing:-.02em}
+.wk-card{border-radius:16px;border:1px solid var(--line);border-left:2px solid var(--ac,var(--line2));background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.wk-card.over{border-left-color:#f87171;background:linear-gradient(90deg,rgba(248,113,113,.10),rgba(255,255,255,.012) 45%)}
+.wk-card.due{border-left-color:#FFB612;background:linear-gradient(90deg,rgba(255,182,18,.08),rgba(255,255,255,.012) 45%)}
+.wk-when{border-radius:var(--pill);padding:2px 11px}
+.wk-when.over{background:rgba(248,113,113,.14);color:#f87171}.wk-when.due{background:rgba(255,182,18,.13);color:#FFB612}
+.wk-gh{font-size:calc(11px*var(--txs));font-weight:600;text-transform:uppercase}
+.stat{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-color:var(--line)}
+.stat .v{font-weight:300;letter-spacing:-.04em;font-size:calc(30px*var(--txs))}
+.stat .l{letter-spacing:.16em;font-weight:600}
+.stat.over .v{color:#f87171}.stat.due .v{color:#FFB612}
+/* board */
+.chip,.zoomer,.zoomer button{border-radius:var(--pill)}
+.chip.on{background:rgba(0,170,210,.14);border-color:rgba(0,170,210,.5);color:var(--cy)}
+.th-m,.th-w{letter-spacing:.14em;font-weight:600}
+.th-d.now b,.th-d.now i{color:var(--cy)}
+.th-d.now{background:rgba(0,170,210,.10)}
+.todaycol{background:var(--cy);opacity:.07}
+.th-m.cur,.th-w.now{color:var(--cy)}
+#todayline{width:1px;background:linear-gradient(180deg,var(--cy),rgba(0,170,210,.12));opacity:1}
+#todayline::before{background:var(--cy);box-shadow:0 0 10px 2px rgba(0,170,210,.7);left:-3.5px}
+.secrow .nm b{letter-spacing:.14em;font-weight:600}
+.projrow .pnm{font-weight:600}
+.bar{height:16px;border-radius:99px;background:linear-gradient(180deg,rgba(142,160,194,.55),rgba(142,160,194,.30));border:1px solid rgba(142,160,194,.5)}
+.bar.Active{background:linear-gradient(180deg,rgba(0,170,210,.62),rgba(0,170,210,.30));border-color:rgba(0,170,210,.7)}
+.bar.Done{opacity:.4}
+.bar.Parked{background:repeating-linear-gradient(135deg,rgba(142,160,194,.4) 0 4px,transparent 4px 8px);border:1px dashed rgba(142,160,194,.5)}
+.bar.over{box-shadow:0 0 14px 1px rgba(248,113,113,.55);border-color:#f87171;animation:vtgr 1.4s ease-in-out infinite}
+.bar.due{box-shadow:0 0 12px 1px rgba(255,182,18,.45);border-color:#FFB612}
+@keyframes vtgr{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,0)}50%{box-shadow:0 0 16px 2px rgba(248,113,113,.65)}}
+.bar .lbl{mix-blend-mode:normal;font-weight:600;color:#fff}
+.bar:hover{filter:brightness(1.18)}
+.anchor.over .dia,.anchor.due .dia{box-shadow:0 0 10px rgba(248,113,113,.6)}
+.rb{border-radius:var(--pill)}
+.addrow .nm{opacity:.55}.addrow:hover .nm{opacity:1}
+/* panel, modals, buttons */
+.modal{border-radius:22px;border:1px solid var(--line)}
+.btn{border-radius:var(--pill);padding:8px 18px;background:transparent;border:1px solid var(--line2)}
+.btn:hover{background:rgba(255,255,255,.06)}
+.btn.prim{background:rgba(0,170,210,.14);color:var(--cy);border-color:rgba(0,170,210,.55)}
+.btn.prim:hover{background:rgba(0,170,210,.26)}
+.btn.dgr{background:rgba(248,113,113,.14);color:#f87171;border-color:rgba(248,113,113,.5)}
+.fld input,.fld textarea,.fld select{border-radius:12px;background:rgba(255,255,255,.03)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:rgba(0,170,210,.6);box-shadow:0 0 0 3px rgba(0,170,210,.12)}
+.seg{border-radius:var(--pill)}.seg.on{background:rgba(0,170,210,.16);color:var(--cy);border-color:rgba(0,170,210,.5)}
+.bf-line,.ci{border-radius:14px}
+#toast{border-radius:var(--pill)}
+@media(prefers-reduced-motion:reduce){.bar.over{animation:none}}
+</style>
 </head>
 <body>
 <div id="app">
