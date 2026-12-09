@@ -719,97 +719,37 @@ body::before{
 .kpi,.stat,.wk-stat{
   background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
 }
+
+/* ═══ PANEL — clean detail view (matches the vehicle tracker) ═══ */
+#ph{padding:18px 20px 14px;align-items:center}
+#ph .t{font-size:calc(19px * var(--txs));font-weight:700;letter-spacing:-.01em}
+#pbody{padding:18px 20px;gap:22px;background:transparent}
+.psec{display:flex;flex-direction:column;gap:12px}
+.psec>h4{margin:0;font-size:calc(12px * var(--txs));font-weight:600;color:var(--tx3);letter-spacing:.02em;text-transform:none}
+.psec{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.22);border:1px solid var(--glassline)}
+.fld label{font-size:calc(12px * var(--txs));font-weight:600;letter-spacing:0;text-transform:none;color:var(--tx2)}
+.fld input,.fld textarea,.fld select{padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.35);border:1px solid var(--glassline);font-size:calc(14px * var(--txs))}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--ac);background:rgba(255,255,255,.6)}
+.frow{gap:12px}
+.pstep{display:flex;align-items:flex-start;padding:4px 2px 0}
+.ps{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;background:none;border:0;cursor:pointer;color:var(--tx2);font:inherit;padding:0}
+.ps:not(:first-child)::before{content:"";position:absolute;top:12px;right:50%;left:-50%;height:2px;background:var(--line2);z-index:0}
+.ps.on:not(:first-child)::before{background:var(--ac)}
+.pn{width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--s1);position:relative;z-index:1;transition:all .2s}
+.ps.on .pn{border-color:var(--ac);background:var(--ac);color:#fff}
+.ps.cur .pn{box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.ps b{font-size:calc(12.5px * var(--txs));font-weight:600}
+.ps.cur b{color:var(--tx);font-weight:700}
+.pstat{font-size:calc(12px * var(--txs));color:var(--tx3);text-align:center;margin-top:6px}
+.linkb{background:none;border:0;padding:0;color:var(--ac);font:inherit;font-weight:600;cursor:pointer}
+.linkb:hover{text-decoration:underline}
+.hint.psnote{text-align:center;margin-top:-6px}
+#ph .t{font-size:calc(17px * var(--txs))!important}
+.logitem{background:rgba(255,255,255,.3);border-left:2px solid var(--ac)}
+#pfoot{padding:14px 20px;gap:10px;background:transparent;border-top:1px solid var(--glassline)}
+#pfoot .btn{border-radius:10px}
 </style>
 
-<style id="vt-look">
-/* ═══ HYUNDAI MARKETING LOOK — shared with Vehicle Tracker: deep glass, hairlines, pills, calm colour ═══ */
-:root{--cy:#00AAD2;--pill:999px;--r1:5px;--r2:10px;--r3:14px;--r4:20px}
-:root[data-theme="dark"]{
-  --bg:#05080f;--s1:#0b111c;--s2:#101828;--s3:#17213a;--s4:#1f2b47;
-  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.17);
-  --tx:#e9eef7;--tx2:#b4bfd3;--tx3:#7d8aa3;
-  --barbg:#3a475f;--grid:rgba(255,255,255,.045);--gridM:rgba(255,255,255,.14);--wknd:rgba(255,255,255,.022);
-  --glass:rgba(10,16,28,.62);--glass2:rgba(255,255,255,.035);--glassS:rgba(8,13,23,.88);--glassline:rgba(255,255,255,.08);
-  --shadow:0 24px 70px rgba(0,0,0,.55);--shadow-s:0 2px 10px rgba(0,0,0,.4)}
-:root{--blur:blur(22px) saturate(160%)}
-:root[data-theme="dark"] body::before{background:
-  radial-gradient(1200px 600px at 80% -10%,rgba(13,42,74,.55),transparent),
-  radial-gradient(900px 500px at -10% 110%,rgba(27,42,74,.45),transparent),var(--bg)}
-body{letter-spacing:.005em}
-/* top bar */
-.vtabs{border-radius:var(--pill);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:3px}
-.vtab{border-radius:var(--pill);padding:5px 16px}
-.vtab.on{background:var(--cy);color:#00202b;box-shadow:0 2px 10px rgba(0,170,210,.35)}
-.vtab .cnt{background:rgba(248,113,113,.18);color:#f87171}
-.vtab.on .cnt{background:rgba(0,32,43,.25);color:#00202b}
-#search,#sbsearch{border-radius:var(--pill);background:rgba(255,255,255,.03);padding-left:15px}
-#search:focus,#sbsearch:focus{border-color:rgba(0,170,210,.6);box-shadow:0 0 0 3px rgba(0,170,210,.12)}
-.tbtn{border-radius:var(--pill)}
-.tbtn.undo{background:transparent}
-.tbtn.prim{background:rgba(0,170,210,.12);color:var(--cy);border-color:rgba(0,170,210,.5)}
-.tbtn.prim:hover{background:rgba(0,170,210,.22)}
-.tbtn.chk.due{background:rgba(248,113,113,.14);color:#f87171;border-color:rgba(248,113,113,.55)}
-.tbtn.chk.due:hover{background:rgba(248,113,113,.24);color:#f87171}
-.divider{opacity:.5}
-#syncpill,#whopill{border-radius:var(--pill)}
-/* sidebar */
-.sb-all,.sb-item{border-radius:12px}
-.sb-all.on,.sb-item.on{background:rgba(255,255,255,.06);box-shadow:inset 2px 0 0 var(--cy)}
-.sb-tier,.th-name,.wk-gh,.wk-sub{letter-spacing:.16em}
-.sb-tier{font-size:calc(10px*var(--txs));text-transform:uppercase;font-weight:600}
-.flagpill{border-radius:var(--pill)}
-.flagpill:not(.muted){background:rgba(248,113,113,.16);color:#f87171}
-.flagpill.due{background:rgba(255,182,18,.16);color:#FFB612}
-/* this week */
-.wk-h1{font-weight:300;letter-spacing:-.02em}
-.wk-card{border-radius:16px;border:1px solid var(--line);border-left:2px solid var(--ac,var(--line2));background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
-.wk-card.over{border-left-color:#f87171;background:linear-gradient(90deg,rgba(248,113,113,.10),rgba(255,255,255,.012) 45%)}
-.wk-card.due{border-left-color:#FFB612;background:linear-gradient(90deg,rgba(255,182,18,.08),rgba(255,255,255,.012) 45%)}
-.wk-when{border-radius:var(--pill);padding:2px 11px}
-.wk-when.over{background:rgba(248,113,113,.14);color:#f87171}.wk-when.due{background:rgba(255,182,18,.13);color:#FFB612}
-.wk-gh{font-size:calc(11px*var(--txs));font-weight:600;text-transform:uppercase}
-.stat{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-color:var(--line)}
-.stat .v{font-weight:300;letter-spacing:-.04em;font-size:calc(30px*var(--txs))}
-.stat .l{letter-spacing:.16em;font-weight:600}
-.stat.over .v{color:#f87171}.stat.due .v{color:#FFB612}
-/* board */
-.chip,.zoomer,.zoomer button{border-radius:var(--pill)}
-.chip.on{background:rgba(0,170,210,.14);border-color:rgba(0,170,210,.5);color:var(--cy)}
-.th-m,.th-w{letter-spacing:.14em;font-weight:600}
-.th-d.now b,.th-d.now i{color:var(--cy)}
-.th-d.now{background:rgba(0,170,210,.10)}
-.todaycol{background:var(--cy);opacity:.07}
-.th-m.cur,.th-w.now{color:var(--cy)}
-#todayline{width:1px;background:linear-gradient(180deg,var(--cy),rgba(0,170,210,.12));opacity:1}
-#todayline::before{background:var(--cy);box-shadow:0 0 10px 2px rgba(0,170,210,.7);left:-3.5px}
-.secrow .nm b{letter-spacing:.14em;font-weight:600}
-.projrow .pnm{font-weight:600}
-.bar{height:16px;border-radius:99px;background:linear-gradient(180deg,rgba(142,160,194,.55),rgba(142,160,194,.30));border:1px solid rgba(142,160,194,.5)}
-.bar.Active{background:linear-gradient(180deg,rgba(0,170,210,.62),rgba(0,170,210,.30));border-color:rgba(0,170,210,.7)}
-.bar.Done{opacity:.4}
-.bar.Parked{background:repeating-linear-gradient(135deg,rgba(142,160,194,.4) 0 4px,transparent 4px 8px);border:1px dashed rgba(142,160,194,.5)}
-.bar.over{box-shadow:0 0 14px 1px rgba(248,113,113,.55);border-color:#f87171;animation:vtgr 1.4s ease-in-out infinite}
-.bar.due{box-shadow:0 0 12px 1px rgba(255,182,18,.45);border-color:#FFB612}
-@keyframes vtgr{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,0)}50%{box-shadow:0 0 16px 2px rgba(248,113,113,.65)}}
-.bar .lbl{mix-blend-mode:normal;font-weight:600;color:#fff}
-.bar:hover{filter:brightness(1.18)}
-.anchor.over .dia,.anchor.due .dia{box-shadow:0 0 10px rgba(248,113,113,.6)}
-.rb{border-radius:var(--pill)}
-.addrow .nm{opacity:.55}.addrow:hover .nm{opacity:1}
-/* panel, modals, buttons */
-.modal{border-radius:22px;border:1px solid var(--line)}
-.btn{border-radius:var(--pill);padding:8px 18px;background:transparent;border:1px solid var(--line2)}
-.btn:hover{background:rgba(255,255,255,.06)}
-.btn.prim{background:rgba(0,170,210,.14);color:var(--cy);border-color:rgba(0,170,210,.55)}
-.btn.prim:hover{background:rgba(0,170,210,.26)}
-.btn.dgr{background:rgba(248,113,113,.14);color:#f87171;border-color:rgba(248,113,113,.5)}
-.fld input,.fld textarea,.fld select{border-radius:12px;background:rgba(255,255,255,.03)}
-.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:rgba(0,170,210,.6);box-shadow:0 0 0 3px rgba(0,170,210,.12)}
-.seg{border-radius:var(--pill)}.seg.on{background:rgba(0,170,210,.16);color:var(--cy);border-color:rgba(0,170,210,.5)}
-.bf-line,.ci{border-radius:14px}
-#toast{border-radius:var(--pill)}
-@media(prefers-reduced-motion:reduce){.bar.over{animation:none}}
-</style>
 </head>
 <body>
 <div id="app">
@@ -2784,39 +2724,50 @@ function refreshPanel(){
       <div class="hint">An anchor is a fixed date — an announcement, a launch, a match day — with build-up and follow-up blocks that travel with it.</div>`;
   }
 
+  const SX=['Waiting','Active','Done'];
+  const ci=SX.indexOf(t.s);
+  const stepHtml = `
+    <div class="pstep" role="group" aria-label="Status">
+      ${SX.map((x,i)=>`<button class="ps${i<=ci?' on':''}${i===ci?' cur':''}" onclick="setStatus('${t.id}','${x}')" aria-pressed="${i===ci}">
+        <span class="pn">${i<ci||(i===ci&&x==='Done')?'✓':i+1}</span><b>${x}</b></button>`).join('')}
+    </div>
+    <div class="pstat">${t.s==='Parked'
+      ? `Parked <button class="linkb" onclick="setStatus('${t.id}','Waiting')">Resume</button>`
+      : `${rtxt}${dd!=null?' · '+fmtLong(dd):''} · <button class="linkb" onclick="setStatus('${t.id}','Parked')">Park</button>`}</div>`;
+
+  const sec = (title, inner) => `<section class="psec"><h4>${title}</h4>${inner}</section>`;
+
   document.getElementById('pbody').innerHTML = `
-    <div class="fld">
-      <label>Status · ${escH(rtxt)}${dd!=null?' · '+fmtLong(dd):''}</label>
-      <div class="segs">${STATUSES.map(s=>
-        `<button class="seg${t.s===s?' on':''}" onclick="setStatus('${t.id}','${s}')">${s}</button>`).join('')}</div>
-    </div>
-    <div class="frow">
-      <div class="fld"><label>Owner</label>
-        <input value="${escH(t.c)}" onchange="setField('${t.id}','c',this.value)"></div>
-      <div class="fld"><label>Budget (R)</label>
-        <input type="number" value="${t.bud??''}" onchange="setField('${t.id}','bud',this.value)"></div>
-    </div>
-    <div class="frow">
-      <div class="fld"><label>Starts</label>
-        <input type="date" value="${d2ymd(t.sd)}" onchange="setDate('${t.id}','sd',this.value)"></div>
-      <div class="fld"><label>Ends</label>
-        <input type="date" value="${d2ymd(t.ed)}" onchange="setDate('${t.id}','ed',this.value)"></div>
-    </div>
-    <div class="fld"><label>Objective</label>
-      <textarea rows="3" onchange="setField('${t.id}','o',this.value)">${escH(t.o)}</textarea></div>
-    <div class="fld"><label>Latest update</label>
-      <textarea rows="5" onchange="setUpdate('${t.id}',this.value)">${escH(t.u)}</textarea>
-      <div class="hint">${t.ea?`Last touched ${escH(t.eb||'someone')} · ${new Date(t.ea).toLocaleDateString('en-ZA')}`:'Never touched'}</div></div>
-    ${blocks}
-    ${(t.pins&&t.pins.length)?`<div class="fld"><label>Pinned notes (${t.pins.length})</label>
-      ${t.pins.slice().sort((a,b)=>a.sd-b.sd).map(pn=>`<div class="logitem">
+    ${sec('Status', stepHtml)}
+    ${sec('Details', `
+      <div class="frow">
+        <div class="fld"><label>Owner</label>
+          <input value="${escH(t.c)}" onchange="setField('${t.id}','c',this.value)"></div>
+        <div class="fld"><label>Budget (R)</label>
+          <input type="number" value="${t.bud??''}" onchange="setField('${t.id}','bud',this.value)"></div>
+      </div>
+      <div class="frow">
+        <div class="fld"><label>Starts</label>
+          <input type="date" value="${d2ymd(t.sd)}" onchange="setDate('${t.id}','sd',this.value)"></div>
+        <div class="fld"><label>Ends</label>
+          <input type="date" value="${d2ymd(t.ed)}" onchange="setDate('${t.id}','ed',this.value)"></div>
+      </div>
+      <div class="fld"><label>Objective</label>
+        <textarea rows="3" onchange="setField('${t.id}','o',this.value)">${escH(t.o)}</textarea></div>`)}
+    ${sec('Latest update', `
+      <div class="fld">
+        <textarea rows="4" onchange="setUpdate('${t.id}',this.value)">${escH(t.u)}</textarea>
+        <div class="hint">${t.ea?`Last touched ${escH(t.eb||'someone')} · ${new Date(t.ea).toLocaleDateString('en-ZA')}`:'Never touched'}</div>
+      </div>`)}
+    ${sec('Anchor milestone', blocks)}
+    ${(t.pins&&t.pins.length) ? sec(`Pinned notes (${t.pins.length})`,
+      t.pins.slice().sort((a,b)=>a.sd-b.sd).map(pn=>`<div class="logitem">
         <div class="meta">${fmtLong(pn.sd)}${pn.ed>pn.sd?' → '+fmtLong(pn.ed):''}</div>
-        ${escH(pn.note||'(no note)')}</div>`).join('')}</div>`:''}
-    ${(t.log&&t.log.length)?`<div class="fld"><label>History</label>
-      ${t.log.slice(0,12).map(l=>`<div class="logitem">
+        ${escH(pn.note||'(no note)')}</div>`).join('')) : ''}
+    ${(t.log&&t.log.length) ? sec('History', t.log.slice(0,12).map(l=>`<div class="logitem">
         <div class="meta">${l.by?escH(l.by)+' · ':''}${new Date(l.at).toLocaleString('en-ZA',{dateStyle:'medium',timeStyle:'short'})}</div>
-        ${escH(l.tx)}</div>`).join('')}</div>`:''}
-    <div class="hint">In ${escH(p.icon)} ${escH(p.name)}</div>`;
+        ${escH(l.tx)}</div>`).join('')) : ''}
+    <div class="hint psnote">In ${escH(p.icon)} ${escH(p.name)}</div>`;
 }
 function setStatus(id,s){
   const h=findTask(id); if(!h) return;
