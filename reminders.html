@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Command Centre · Reminders</title>
+<title>AlteA · Your reminders</title>
+<link rel="icon" href="altea/favicon.png">
+<link rel="preload" as="image" href="altea/hello.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Aubs Command Centre — soft lilac/pink "day" and deep indigo "night" */
-:root{--ff:'Figtree','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--r:22px;
- --ac:#5B6EE8;--ac2:#4757D6;--pink:#E46DB4;--lav:#9B7BF2;--sky:#6BB8F5;
+:root{--ff:'Figtree','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--r:28px;
+ --ac:#4F6BFF;--ac2:#3A55F0;--pink:#EC4FB0;--lav:#9A4DF0;--sky:#2FA8FF;
  --over:#E5484D;--over-bg:rgba(229,72,77,.12);--due:#E0912A;--due-bg:rgba(245,165,36,.14);--okc:#2F9E5B;--ok-bg:rgba(47,158,91,.12)}
 :root[data-theme="light"]{--bg:#F6F5FC;--bg2:#EEF0FF;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.55);--edge:rgba(255,255,255,.9);
  --line:rgba(91,110,232,.14);--tx:#1B1D2E;--tx2:#4A4E66;--tx3:#7C809A;--shadow:0 18px 50px rgba(83,72,170,.12),0 2px 6px rgba(83,72,170,.06);
- --orb1:#F7B6DA;--orb2:#B9B3FF;--orb3:#A9D8FF;--linec:rgba(120,110,230,.30);--barbg:#D9D6F7}
+ --orb1:#F6A9DA;--orb2:#C3A6FF;--orb3:#9FD3FF;--linec:rgba(120,110,230,.30);--barbg:#D9D6F7}
 :root[data-theme="dark"]{--bg:#12142E;--bg2:#1C2160;--glass:rgba(30,34,80,.55);--glass2:rgba(40,46,104,.45);--edge:rgba(255,255,255,.10);
  --line:rgba(170,180,255,.14);--tx:#F3F2FF;--tx2:#C9CAEB;--tx3:#9599C4;--shadow:0 18px 60px rgba(0,0,0,.45);
- --orb1:#C04B9A;--orb2:#5A4FD8;--orb3:#2D7FD0;--linec:rgba(190,180,255,.22);--barbg:#3A3F86}
+ --orb1:#B83B9E;--orb2:#6A3BE0;--orb3:#1F7DE0;--linec:rgba(190,180,255,.22);--barbg:#3A3F86}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{font-family:var(--ff);color:var(--tx);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
@@ -42,11 +44,12 @@ a{color:var(--ac);text-decoration:none}
 @keyframes twinkle{50%{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.orb,#bg path,#bg g,.spark{animation:none}}
 /* ---------- layout ---------- */
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;height:64px;padding:0 28px;
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;height:72px;padding:0 48px;
  background:var(--glass2);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line)}
-.mark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,transparent 22%),radial-gradient(circle at 70% 75%,var(--sky),transparent 60%),linear-gradient(135deg,var(--pink),var(--lav) 55%,var(--ac));
+.mark{width:34px;height:34px;object-fit:contain;animation:breathe 5s ease-in-out infinite}
+.mark-old{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 6%,transparent 22%),radial-gradient(circle at 70% 75%,var(--sky),transparent 60%),linear-gradient(135deg,var(--pink),var(--lav) 55%,var(--ac));
  box-shadow:0 6px 18px color-mix(in srgb,var(--lav) 45%,transparent),inset 0 -3px 8px rgba(0,0,0,.12);animation:breathe 5s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.06);box-shadow:0 8px 26px color-mix(in srgb,var(--pink) 50%,transparent)}}
+@keyframes breathe{50%{transform:scale(1.08) rotate(-3deg)}}
 .brand{display:flex;flex-direction:column;line-height:1.1}.brand b{font-size:16px;font-weight:800;letter-spacing:-.02em}
 .brand span{font-size:11px;color:var(--tx3);font-weight:600}
 header .sp{flex:1}
@@ -55,16 +58,28 @@ header .sp{flex:1}
 .seg{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:3px}
 .seg button{border:none;background:none;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:700;color:var(--tx3);cursor:pointer}
 .seg button.on{background:linear-gradient(135deg,var(--ac),var(--lav));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 35%,transparent)}
-main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:34px 28px 80px}
-.hero{margin-bottom:26px}
+main{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:44px 48px 110px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin:6px 0 40px}
+.mascot{position:relative;width:190px;height:190px}
+.mascot img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 30px color-mix(in srgb,var(--lav) 35%,transparent));animation:bob 4.5s ease-in-out infinite;transition:opacity .35s}
+.mascot::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:16px;border-radius:50%;background:color-mix(in srgb,var(--lav) 30%,transparent);filter:blur(8px);animation:shadow 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@keyframes shadow{50%{transform:scaleX(.82);opacity:.6}}
+.bubble{position:relative;display:inline-block;background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:14px 20px;margin-top:16px;font-size:15.5px;font-weight:600;color:var(--tx2);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.bubble::before{content:"";position:absolute;left:-9px;top:20px;width:16px;height:16px;background:inherit;border-left:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg)}
+.tagline{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--lav);margin-bottom:6px}
+.pop{position:fixed;z-index:30;right:34px;bottom:30px;width:130px;opacity:0;transform:translateY(30px) scale(.8);transition:.4s cubic-bezier(.2,1.4,.4,1);pointer-events:none;filter:drop-shadow(0 16px 24px rgba(90,60,200,.35))}
+.pop.on{opacity:1;transform:none}
+.empty{display:flex;align-items:center;gap:16px;padding:14px 6px;color:var(--tx3);font-weight:600}.empty img{width:74px}
+@media (prefers-reduced-motion:reduce){.mascot img,.mascot::after{animation:none}}
 .hero h2{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--pink),var(--lav) 45%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--tx2);font-size:15px;margin-top:8px}
-.grid{display:grid;gap:16px}.k5{grid-template-columns:repeat(5,1fr)}.two{grid-template-columns:1.6fr 1fr}
-@media(max-width:900px){.k5{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.hero h2{font-size:28px}main{padding:22px 16px 60px}header{padding:0 16px}}
-.card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);
+.grid{display:grid;gap:26px}.k5{grid-template-columns:repeat(5,1fr)}.two{grid-template-columns:1.6fr 1fr}
+@media(max-width:900px){.k5{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.grid{gap:16px}.hero h2{font-size:28px}main{padding:24px 16px 70px}header{padding:0 16px}.hero{grid-template-columns:1fr;text-align:center}.mascot{margin:0 auto}.bubble::before{display:none}}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);padding:28px 30px;box-shadow:var(--shadow);
  backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
-.card h2{font-size:12px;margin:0 0 14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.card h2{font-size:12px;margin:0 0 20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
 .kpi{transition:transform .25s}.kpi:hover{transform:translateY(-3px)}
 .kpi .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;color:var(--kc,var(--ac));background:color-mix(in srgb,var(--kc,var(--ac)) 15%,transparent)}
 .kpi .ic svg{width:19px;height:19px}
@@ -74,10 +89,10 @@ main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:34px 28p
 .tabs{display:flex;gap:4px;background:var(--glass2);padding:4px;border-radius:99px;width:fit-content;margin-bottom:16px;border:1px solid var(--line)}
 .tab{padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:700;color:var(--tx3);background:none;border:none;cursor:pointer}
 .tab.on{background:var(--glass);color:var(--tx);box-shadow:0 2px 10px rgba(80,70,170,.12)}
-.grp{margin-top:18px}.grp>.gh{font-weight:800;font-size:14px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.grp{margin-top:26px}.grp>.gh{font-weight:800;font-size:14px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
 .grp>.gh::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--ac))}
 .sub-g{font-size:11.5px;color:var(--tx3);margin:12px 0 6px 4px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-.item{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:12px 14px;background:var(--glass2);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;transition:.2s}
+.item{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:16px 18px;background:var(--glass2);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;transition:.2s}
 .item:hover{transform:translateX(3px);border-color:color-mix(in srgb,var(--ac) 35%,transparent)}
 .item.open{background:linear-gradient(90deg,var(--due-bg),var(--glass2) 70%)}.item.over{background:linear-gradient(90deg,var(--over-bg),var(--glass2) 70%)}
 .ref{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
@@ -92,14 +107,14 @@ main{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:34px 28p
 .btn.ok:hover{border-color:var(--okc);color:var(--okc)}
 input,select{font-size:13.5px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass2);color:var(--tx);outline:none}
 input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
-form.add{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr .9fr auto;gap:10px}
+form.add{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr .9fr auto;gap:14px}
 @media(max-width:900px){form.add{grid-template-columns:1fr 1fr}}
 .bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--lav) 18%,transparent);overflow:hidden}
 .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--ac));background-size:200% 100%;animation:shimmer 6s linear infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
 .big{font-size:30px;font-weight:800;letter-spacing:-.03em}
-.kv{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
-.note{padding:12px 14px;background:var(--glass2);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
+.note{padding:16px 18px;background:var(--glass2);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
 #gate{position:relative;z-index:1;max-width:440px;margin:14vh auto;padding:0 16px}
 .toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%) translateY(10px);background:linear-gradient(135deg,var(--ac),var(--lav));color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px color-mix(in srgb,var(--ac) 40%,transparent)}
 .toast.on{opacity:1;transform:translateX(-50%)}
@@ -122,8 +137,8 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
   <span class="spark" style="left:88%;top:58%;animation-delay:3s"></span>
 </div>
 <header>
-  <span class="mark" aria-hidden="true"></span>
-  <div class="brand"><b>Command Centre</b><span>Your reminders, on WhatsApp</span></div>
+  <img class="mark" src="altea/hello.webp" alt="">
+  <div class="brand"><b>AlteA</b><span>Your mind, with a little extra memory</span></div>
   <div class="sp"></div>
   <div class="seg" role="group" aria-label="Theme"><button id="tDay">Day</button><button id="tNight">Night</button></div>
   <a class="pill" href="AwesomeAubs_2026.html">← Board</a>
@@ -131,8 +146,8 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
 </header>
 
 <div id="gate" hidden>
-  <div class="card">
-    <h2>Sign in</h2>
+  <div class="card" style="text-align:center"><img src="altea/hello.webp" alt="AlteA" style="width:120px;margin:-70px auto 6px;display:block;filter:drop-shadow(0 14px 20px rgba(120,70,220,.35))">
+    <h2>Welcome back to AlteA</h2>
     <p class="muted small" style="margin-bottom:10px">Same email you use for your board. If you're already signed in there, refresh this page.</p>
     <div class="row" style="margin-bottom:8px"><input id="em" type="email" placeholder="you@gmail.com" style="flex:1"><button class="btn pri" id="sendlink">Send code</button></div>
     <div class="row" id="coderow" hidden><input id="code" inputmode="numeric" placeholder="6-digit code" style="flex:1"><button class="btn pri" id="verify">Verify</button></div>
@@ -141,7 +156,7 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
 </div>
 
 <main id="app" hidden>
-  <div class="hero"><div><h2 id="hello">Hi <em>AwesomeAubs</em></h2><p id="sum">Loading your reminders…</p></div></div>
+  <div class="hero"><div class="mascot"><img id="face" src="altea/thinking.webp" alt="AlteA"></div><div><div class="tagline">ALTEA · YOUR PERSONAL REMINDER COMPANION</div><h2 id="hello">Hi <em>AwesomeAubs</em></h2><div class="bubble" id="sum">Give me a second, I'm pulling up your reminders…</div></div></div>
   <section class="grid k5">
     <div class="card kpi k1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div><div class="n" id="k-sched">–</div><div class="l">Scheduled</div></div>
     <div class="card kpi warn"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><div class="n" id="k-open">–</div><div class="l">Still open (nudging hourly)</div></div>
@@ -150,7 +165,7 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
     <div class="card kpi k5n"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg></div><div class="n" id="k-notes">–</div><div class="l">Notes saved</div></div>
   </section>
 
-  <section class="grid two" style="margin-top:14px">
+  <section class="grid two" style="margin-top:28px">
     <div class="card">
       <div class="row" style="margin-bottom:6px"><h2 style="margin:0">This week</h2><div class="sp" style="flex:1"></div>
         <button class="btn" id="wkprev">‹</button><span class="small muted" id="wklabel"></span><button class="btn" id="wknext">›</button></div>
@@ -170,7 +185,7 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
     </div>
   </section>
 
-  <section class="card" style="margin-top:14px">
+  <section class="card" style="margin-top:28px">
     <h2>Add a reminder</h2>
     <form class="add" id="addf">
       <input name="title" placeholder="What to remember" required maxlength="500">
@@ -182,7 +197,7 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
     </form>
   </section>
 
-  <section class="grid two" style="margin-top:14px">
+  <section class="grid two" style="margin-top:28px">
     <div class="card">
       <h2>Reminders</h2>
       <div class="tabs" id="tabs">
@@ -200,6 +215,7 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
   </section>
 </main>
 <div class="toast" id="toast"></div>
+<img class="pop" id="pop" alt="">
 
 <script id="supabase-lib">/* @supabase/supabase-js 2.45.4 (UMD, inlined) */
 "use strict";(self.webpackChunksupabase=self.webpackChunksupabase||[]).push([[591],{591:e=>{e.exports=function(){throw new Error("ws does not work in the browser. Browser clients must use the native WebSocket object")}}}]);
@@ -219,6 +235,8 @@ let _th=null;try{_th=localStorage.getItem('cc_theme')}catch(e){}
 const _h=new Date().getHours();setTheme(_th||((_h>=18||_h<6)?'dark':'light'));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setFace(n){const f=$('face');if(!f||f.dataset.n===n)return;f.style.opacity=0;setTimeout(()=>{f.src='altea/'+n+'.webp';f.dataset.n=n;f.style.opacity=1},250)}
+function pop(n){const p=$('pop');p.src='altea/'+n+'.webp';p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),2200)}
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
 const fmt=d=>new Date(d).toLocaleString('en-ZA',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
 const startOfWeek=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+off*7);return d};
@@ -258,7 +276,9 @@ function paint(){
   const hr=now.getHours(), part=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   $('hello').innerHTML=`${part}, <em>AwesomeAubs</em>`;
   const op=R.filter(isOpen).length, td=R.filter(x=>x.status==='scheduled'&&new Date(x.due_at)<=eod).length;
-  $('sum').textContent=op?`${op} still open. Tick ${op>1?'them':'it'} off and the nudges stop.`:td?`${td} coming up today. You've got this.`:'Nothing outstanding. Enjoy the calm.';
+  const face=op?'reminder':td?'focus':(R.some(x=>x.status==='scheduled')?'hello':'awesome');
+  setFace(face);
+  $('sum').textContent=op?`You've got ${op} still open. Tick ${op>1?'them':'it'} off and I'll stop nudging.`:td?`${td} coming up today. I'll give you a shout when it's time.`:R.some(x=>x.status==='scheduled')?"You're all set. I'll remind you when things come up.":"All caught up. Nothing waiting on you right now.";
   // credits
   const inbound=M.filter(x=>x.direction==='in').length, out=M.filter(x=>x.direction==='out'&&x.status==='sent').length;
   const allIn=inbound; const spent=allIn*AI_COST; const left=Math.max(0,START_CREDIT-spent);
@@ -306,7 +326,7 @@ function list(){
   if(FILTER==='upcoming') rows=R.filter(x=>x.status==='scheduled'&&!x.follow_up_sent);
   if(FILTER==='open') rows=R.filter(isOpen);
   if(FILTER==='done') rows=R.filter(x=>x.status==='done'||x.status==='cancelled').sort((a,b)=>new Date(b.completed_at||0)-new Date(a.completed_at||0));
-  if(!rows.length){$('list').innerHTML='<p class="muted">Nothing here right now.</p>';return}
+  if(!rows.length){$('list').innerHTML=`<div class="empty"><img src="altea/${FILTER==='done'?'focus':'awesome'}.webp" alt="">${FILTER==='done'?'Nothing ticked off yet. Let\'s get one done.':'Nothing here right now. All caught up.'}</div>`;return}
   let h='';
   CATS.forEach(c=>{
     const g=rows.filter(x=>x.category===c); if(!g.length) return;
@@ -320,13 +340,13 @@ function list(){
   $('list').innerHTML=h;
 }
 function notes(){
-  $('notes').innerHTML=N.length?N.map(n=>`<div class="note"><div class="row"><span class="ref">N${n.ref}</span><span class="badge">${esc(n.category)}${n.partner?' › '+esc(n.partner):''}</span><div style="flex:1"></div><button class="btn" data-na="arch" data-id="${n.id}">Archive</button></div><div style="margin-top:4px;white-space:pre-wrap">${esc(n.body)}</div><div class="meta">${esc(fmt(n.created_at))}</div></div>`).join(''):'<p class="muted">No notes yet. WhatsApp “Note: …” to add one.</p>';
+  $('notes').innerHTML=N.length?N.map(n=>`<div class="note"><div class="row"><span class="ref">N${n.ref}</span><span class="badge">${esc(n.category)}${n.partner?' › '+esc(n.partner):''}</span><div style="flex:1"></div><button class="btn" data-na="arch" data-id="${n.id}">Archive</button></div><div style="margin-top:4px;white-space:pre-wrap">${esc(n.body)}</div><div class="meta">${esc(fmt(n.created_at))}</div></div>`).join(''):'<div class="empty"><img src="altea/listen.webp" alt="">No notes yet. Tell me on WhatsApp, like “Note: …”, and I\'ll keep it here.</div>';
 }
 async function upd(id,patch,msg){const {error}=await sb.from('reminders').update(patch).eq('id',id); if(error) toast('Update failed'); else {toast(msg); load();}}
 document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-a]');
   if(t){const id=t.dataset.id,a=t.dataset.a,x=R.find(r=>r.id===id);
-    if(a==='done') upd(id,{status:'done'},'Marked done');
+    if(a==='done'){pop('done');upd(id,{status:'done'},'Nice one, ticked off');}
     if(a==='cancel'&&confirm('Cancel this reminder?')) upd(id,{status:'cancelled'},'Cancelled');
     if(a==='snooze') upd(id,{status:'scheduled',due_at:new Date(Date.now()+36e5).toISOString(),send_attempts:0},'Snoozed 1 hour');
     if(a==='reopen') upd(id,{status:'scheduled',follow_up_sent:false,due_at:new Date(Date.now()+36e5).toISOString(),send_attempts:0},'Reopened for +1h');
@@ -349,7 +369,7 @@ $('addf').addEventListener('submit',async e=>{
   if(isNaN(d)||d<new Date()) return toast('Pick a future time');
   const {error}=await sb.from('reminders').insert({owner_phone:OWNER,title:f.get('title').trim(),due_at:d.toISOString(),
     category:f.get('category'),partner:(f.get('partner')||'').trim()||null,recurrence:f.get('recurrence'),source:'dashboard'});
-  if(error) return toast('Could not add'); e.target.reset(); toast('Added — it will WhatsApp you'); load();
+  if(error) return toast('Could not add'); e.target.reset(); pop('plan'); toast("Done. I'll WhatsApp you when it's time"); load();
 });
 $('sendlink').onclick=async()=>{const email=$('em').value.trim(); if(!email) return;
   const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.href.split('#')[0]}});
