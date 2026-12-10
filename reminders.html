@@ -135,7 +135,7 @@ svg text{fill:var(--tx3);font-size:11px;font-family:var(--ff);font-weight:700}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
 .wpanel h1{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:6px 0 14px}
 .wpanel h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),var(--lav) 45%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
-.daily{font-size:19px;line-height:1.45;font-weight:600;color:var(--tx);margin-bottom:22px}
+.daily{transition:opacity .3s;min-height:2.9em;font-size:19px;line-height:1.45;font-weight:600;color:var(--tx);margin-bottom:22px}
 .wpanel .bubble{display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:12px 18px 12px 12px}
 .wpanel .bubble::before{display:none}
 .wpanel .bubble img{width:62px;height:62px;object-fit:contain;flex:none;animation:bob 4.5s ease-in-out infinite;transition:opacity .35s}
@@ -335,34 +335,65 @@ let _th=null;try{_th=localStorage.getItem('cc_theme')}catch(e){}
 const _h=new Date().getHours();setTheme(_th||((_h>=18||_h<6)?'dark':'light'));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DAILY=[
-"New day, clean slate. Tell me what matters and I'll hold onto the rest.",
-"You run the plays. I'll keep the clock.",
-"Small wins add up. Let's stack a few today.",
-"Big ideas need a little memory. That's what I'm here for.",
-"One thing at a time. I'll tap you on the shoulder for the next.",
-"Partners, dealers, deadlines… I've got the list. You bring the magic.",
-"Coffee first, then let's make today count.",
-"If it's on your mind, put it on mine. Then let it go.",
-"The best brand managers don't remember everything. They just have AlteA.",
-"Quiet mind, sharp focus. Let's get it done.",
-"Today's a good day to tick something off.",
-"Plan the work, then work the plan. I'll keep you on track.",
-"You've handled bigger. This week's got nothing on you.",
-"Momentum beats motivation. Let's start with the first small thing.",
-"Your future self says thanks for writing it down.",
-"Fresh ideas welcome. Send me a voice note when they hit.",
-"Every great activation starts with a reminder someone didn't miss.",
-"Breathe. Prioritise. Go. I'll handle the follow-ups.",
-"Let's make today the kind of day you'd want to repeat.",
-"Done is better than perfect. And done is my favourite word.",
-"Halfway through the week? Let's finish strong.",
-"Weekend mode loading… but first, anything you need me to hold?"];
-function dailyLine(){const d=new Date(),day=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),wd=d.getDay();
-  if(wd===1)return "It's Monday. Fresh week, fresh wins. What's first?";
-  if(wd===5)return "Friday! Let's close the week clean. What's still open?";
-  if(wd===0||wd===6)return ["Weekend, AwesomeAubs. Rest up, I'm keeping watch.","Enjoy the weekend. I'll remember the work so you don't have to."][day%2];
-  return DAILY[day%DAILY.length];}
+const LINES={
+ morning:[
+  "Good morning. Fresh day, clean slate. Let's make it count.",
+  "Coffee in hand? Let's line up today's first win.",
+  "Today's a blank page. You get to write something great on it.",
+  "Start small, start now. Momentum will do the rest.",
+  "You've handled bigger days than this. Let's go.",
+  "One clear priority this morning beats ten half-started ones.",
+  "Rise and shine. Partners, dealers, deadlines, you've got this.",
+  "Breathe in, plan it out, then go. I'll keep track of the rest.",
+  "The best part of the morning? Everything is still possible.",
+  "Big ideas welcome. Send me a voice note when they hit."],
+ afternoon:[
+  "Keep that energy going. You're doing great today.",
+  "Halfway through the day and still standing strong. Proud of you.",
+  "Small wins are stacking up. Keep stacking.",
+  "Quick reset: water, stretch, then on to the next one.",
+  "Progress, not perfection. Every tick counts.",
+  "You're making it look easy. Keep it moving.",
+  "Afternoon push. Finish one thing properly, then celebrate it.",
+  "Your future self is already thanking you for today's effort.",
+  "Stay sharp, stay kind, stay on it. Great day so far.",
+  "If something slips, don't stress. Tell me and I'll catch it."],
+ evening:[
+  "Time to wind down. You did a great job today.",
+  "Look at you. Another full day handled with style.",
+  "Congratulations on today. You achieved more than you think.",
+  "Switch off with a clear head. I've got tomorrow's list safe.",
+  "Rest is part of the work. Well earned tonight.",
+  "Proud of the effort today. Go enjoy your evening and the family.",
+  "Today's done. Let the wins sink in before tomorrow starts.",
+  "You showed up and delivered. That's what champions do."],
+ night:[
+  "It's late. Rest up, tomorrow needs the best version of you.",
+  "Sleep easy. Nothing is going to slip, I'm keeping watch.",
+  "Lights out soon. Big things happen after a good night's rest.",
+  "Your mind can let go now. I'll remember for you."]};
+function partOfDay(h){return h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':h>=17&&h<22?'evening':'night'}
+function dailyLine(){
+  const d=new Date(),h=d.getHours(),part=partOfDay(h),pool=LINES[part],slot=Math.floor(d.getTime()/18e5);
+  let line=pool[slot%pool.length];
+  if(part==='morning'&&d.getDay()===1&&slot%3===0)line="It's Monday. Fresh week, fresh wins. What's first?";
+  if(part==='afternoon'&&d.getDay()===5&&slot%3===0)line="Friday afternoon. Let's close the week clean and strong.";
+  if((d.getDay()===0||d.getDay()===6)&&part!=='night'&&slot%2===0)line="It's the weekend. Rest, family, recharge. I'm keeping watch.";
+  const sod=new Date(d);sod.setHours(0,0,0,0);const eod=new Date(sod);eod.setDate(eod.getDate()+1);const eot=new Date(eod);eot.setDate(eot.getDate()+1);
+  if(typeof R!=='undefined'&&R.length){
+    const doneToday=R.filter(x=>x.status==='done'&&x.completed_at&&new Date(x.completed_at)>=sod).length;
+    const tmr=R.filter(x=>x.status==='scheduled'&&new Date(x.due_at)>=eod&&new Date(x.due_at)<eot).sort((a,b)=>new Date(a.due_at)-new Date(b.due_at))[0];
+    const t=x=>new Date(x.due_at).toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',hour12:false});
+    if(part==='evening'||part==='night'){
+      if(doneToday) line+=` You ticked off ${doneToday} ${doneToday===1?'thing':'things'} today.`;
+      if(tmr) line+=` Tomorrow, focus on: ${tmr.title.charAt(0).toLowerCase()+tmr.title.slice(1)} at ${t(tmr)}.`;
+    } else if(part==='afternoon'&&doneToday){ line+=` ${doneToday} done already today.`; }
+  }
+  return line;}
+let _slot=-1;
+function refreshLine(force){const s=Math.floor(Date.now()/18e5)+':'+partOfDay(new Date().getHours());if(!force&&s===_slot)return;_slot=s;
+  const el=$('daily');if(!el)return;el.style.opacity=0;setTimeout(()=>{el.textContent=dailyLine();el.style.opacity=1},300);}
+setInterval(()=>refreshLine(false),60000);
 function setFace(n){const f=$('face');if(!f||f.dataset.n===n)return;f.style.opacity=0;setTimeout(()=>{f.src='altea/'+n+'.webp';f.dataset.n=n;f.style.opacity=1},250)}
 function pop(n){const p=$('pop');p.src='altea/'+n+'.webp';p.classList.add('on');clearTimeout(p._t);p._t=setTimeout(()=>p.classList.remove('on'),2200)}
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
@@ -378,7 +409,7 @@ async function start(s){
   $('who').textContent=s.user.email;
   const {data:c,error}=await sb.from('wa_contacts').select('phone,display_name').eq('role','owner').limit(1);
   if(error||!c?.length){ $('gate').hidden=false;$('app').hidden=true;$('gmsg').textContent='This account is not the owner of the Command Centre.';return; }
-  OWNER=c[0].phone; $('gate').hidden=true; $('app').hidden=false; $('welcome').hidden=false; $('foot').hidden=false; $('daily').textContent=dailyLine();
+  OWNER=c[0].phone; $('gate').hidden=true; $('app').hidden=false; $('welcome').hidden=false; $('foot').hidden=false; refreshLine(true);
   await load(); setInterval(load,60000);
 }
 async function load(){
@@ -418,6 +449,7 @@ function paint(){
   $('c-ai').textContent=inbound;
   $('c-meta').textContent='≈ R'+(out*META_COST*17*1.15).toFixed(2);
   chart(); list(); notes();
+  if(!paint._once){paint._once=1;refreshLine(true);}
 }
 function chart(){
   const s=startOfWeek(WK), e=new Date(s); e.setDate(e.getDate()+7);
