@@ -156,6 +156,36 @@ main#app{scroll-margin-top:72px;padding-top:70px}
 .sectitle{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 22px}
 @media(max-width:900px){#welcome{align-items:flex-end;justify-content:center;padding:52vh 16px 80px}.scene{background-position:22% 30%}.wpanel{padding:26px 24px}.wpanel h1{font-size:32px}.daily{font-size:16px}.scrollhint{display:none}}
 @media (prefers-reduced-motion:reduce){.scene,.petals i,.wpanel .bubble img{animation:none}}
+
+/* ---------- living particles, butterflies ---------- */
+#motes{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.fly{position:fixed;z-index:4;top:0;left:0;width:30px;height:24px;pointer-events:none;opacity:.85;offset-rotate:auto}
+.fly svg{width:100%;height:100%;overflow:visible}
+.fly .wl,.fly .wr{transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+.fly .wl{transform-origin:100% 50%}.fly .wr{transform-origin:0% 50%}
+@keyframes flap{to{transform:scaleX(.25)}}
+.f1{animation:path1 34s linear infinite}.f2{animation:path2 46s linear infinite;animation-delay:-12s;width:22px;height:18px}
+.f3{animation:path3 40s linear infinite;animation-delay:-25s;width:26px;height:21px}
+@keyframes path1{0%{transform:translate(-5vw,70vh) rotate(10deg)}25%{transform:translate(25vw,48vh) rotate(-8deg)}50%{transform:translate(52vw,62vh) rotate(12deg)}75%{transform:translate(78vw,35vh) rotate(-6deg)}100%{transform:translate(108vw,52vh) rotate(8deg)}}
+@keyframes path2{0%{transform:translate(105vw,22vh) scaleX(-1)}30%{transform:translate(70vw,38vh) scaleX(-1)}60%{transform:translate(40vw,18vh) scaleX(-1)}100%{transform:translate(-8vw,30vh) scaleX(-1)}}
+@keyframes path3{0%{transform:translate(20vw,105vh)}35%{transform:translate(35vw,70vh)}70%{transform:translate(15vw,40vh)}100%{transform:translate(45vw,-8vh)}}
+:root[data-theme="dark"] .fly{opacity:.55;filter:drop-shadow(0 0 6px rgba(160,200,255,.7))}
+@media (prefers-reduced-motion:reduce){.fly,#motes{display:none}}
+/* ---------- footer banner ---------- */
+#foot{position:relative;z-index:1;margin-top:40px;overflow:hidden;color:#fff;
+ background:radial-gradient(800px 300px at 15% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(120deg,#2F7BFF 0%,#6A4BEF 38%,#9A4DF0 60%,#EC4FB0 100%)}
+#foot .wave{position:absolute;top:-1px;left:0;width:100%;height:70px}
+#foot .wave path{fill:var(--bg)}
+#foot .inner{position:relative;max-width:1360px;margin:0 auto;padding:130px 48px 54px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+#foot .avatar{width:150px;filter:drop-shadow(0 20px 30px rgba(40,10,90,.45));animation:bob 4.5s ease-in-out infinite}
+#foot .word{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+#foot .tag{font-size:19px;font-weight:600;opacity:.92;margin-top:8px}
+#foot .prop{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:13.5px;letter-spacing:.02em;backdrop-filter:blur(8px)}
+#foot .links{display:flex;flex-direction:column;gap:10px;text-align:right;font-weight:700}
+#foot .links a{color:#fff;opacity:.9}#foot .links a:hover{opacity:1;text-decoration:underline}
+#foot .base{position:relative;border-top:1px solid rgba(255,255,255,.22);max-width:1360px;margin:0 auto;padding:18px 48px 26px;display:flex;justify-content:space-between;font-size:12.5px;opacity:.85}
+#foot .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:drift1 22s ease-in-out infinite}
+@media(max-width:900px){#foot .inner{grid-template-columns:1fr;text-align:center;padding:100px 20px 40px}#foot .avatar{margin:0 auto;width:120px}#foot .word{font-size:46px}#foot .links{text-align:center}#foot .base{flex-direction:column;gap:6px;text-align:center;padding:16px 20px 24px}}
 </style>
 </head>
 <body>
@@ -265,6 +295,25 @@ main#app{scroll-margin-top:72px;padding-top:70px}
     </div>
   </section>
 </main>
+<footer id="foot" hidden>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v28c-180 36-360 42-540 20S540 8 360 22 120 62 0 40z"/></svg>
+  <div class="glow" style="width:380px;height:380px;background:#ff8fd8;right:6%;top:30%"></div>
+  <div class="glow" style="width:420px;height:420px;background:#6fc3ff;left:-6%;bottom:-30%;animation-duration:28s"></div>
+  <div class="inner">
+    <img class="avatar" src="altea/hello.webp" alt="AlteA">
+    <div>
+      <div class="word">AlteA</div>
+      <div class="tag">Your mind, with a little extra memory.</div>
+      <div class="prop">♥ Property of the Ratsoma family</div>
+    </div>
+    <div class="links"><a href="#welcome">Back to top ↑</a><a href="AwesomeAubs_2026.html">Project board</a><a href="#" id="fTheme">Switch Day / Night</a></div>
+  </div>
+  <div class="base"><span>© <span id="yr">2026</span> Ratsoma family · AlteA personal reminder companion</span><span>Made with care in Hartbeespoort</span></div>
+</footer>
+<canvas id="motes" aria-hidden="true"></canvas>
+<div class="fly f1" aria-hidden="true"><svg viewBox="0 0 22 18"><defs><linearGradient id="gEC4FB0" x1="0" x2="1"><stop offset="0" stop-color="#EC4FB0"/><stop offset="1" stop-color="#9A4DF0"/></linearGradient></defs><g class="wl"><path d="M11 9C7 1 1 0 1 5s4 7 10 4z" fill="url(#gEC4FB0)"/><path d="M11 9c-4 2-8 6-5 8s5-3 5-8z" fill="url(#gEC4FB0)" opacity=".85"/></g><g class="wr"><path d="M11 9c4-8 10-9 10-4s-4 7-10 4z" fill="url(#gEC4FB0)"/><path d="M11 9c4 2 8 6 5 8s-5-3-5-8z" fill="url(#gEC4FB0)" opacity=".85"/></g><rect x="10.4" y="5" width="1.2" height="9" rx=".6" fill="#3b2a6b"/></svg></div>
+<div class="fly f2" aria-hidden="true"><svg viewBox="0 0 22 18"><defs><linearGradient id="g2FA8FF" x1="0" x2="1"><stop offset="0" stop-color="#2FA8FF"/><stop offset="1" stop-color="#9A4DF0"/></linearGradient></defs><g class="wl"><path d="M11 9C7 1 1 0 1 5s4 7 10 4z" fill="url(#g2FA8FF)"/><path d="M11 9c-4 2-8 6-5 8s5-3 5-8z" fill="url(#g2FA8FF)" opacity=".85"/></g><g class="wr"><path d="M11 9c4-8 10-9 10-4s-4 7-10 4z" fill="url(#g2FA8FF)"/><path d="M11 9c4 2 8 6 5 8s-5-3-5-8z" fill="url(#g2FA8FF)" opacity=".85"/></g><rect x="10.4" y="5" width="1.2" height="9" rx=".6" fill="#3b2a6b"/></svg></div>
+<div class="fly f3" aria-hidden="true"><svg viewBox="0 0 22 18"><defs><linearGradient id="gFFB86B" x1="0" x2="1"><stop offset="0" stop-color="#FFB86B"/><stop offset="1" stop-color="#EC4FB0"/></linearGradient></defs><g class="wl"><path d="M11 9C7 1 1 0 1 5s4 7 10 4z" fill="url(#gFFB86B)"/><path d="M11 9c-4 2-8 6-5 8s5-3 5-8z" fill="url(#gFFB86B)" opacity=".85"/></g><g class="wr"><path d="M11 9c4-8 10-9 10-4s-4 7-10 4z" fill="url(#gFFB86B)"/><path d="M11 9c4 2 8 6 5 8s-5-3-5-8z" fill="url(#gFFB86B)" opacity=".85"/></g><rect x="10.4" y="5" width="1.2" height="9" rx=".6" fill="#3b2a6b"/></svg></div>
 <div class="toast" id="toast"></div>
 <img class="pop" id="pop" alt="">
 
@@ -329,7 +378,7 @@ async function start(s){
   $('who').textContent=s.user.email;
   const {data:c,error}=await sb.from('wa_contacts').select('phone,display_name').eq('role','owner').limit(1);
   if(error||!c?.length){ $('gate').hidden=false;$('app').hidden=true;$('gmsg').textContent='This account is not the owner of the Command Centre.';return; }
-  OWNER=c[0].phone; $('gate').hidden=true; $('app').hidden=false; $('welcome').hidden=false; $('daily').textContent=dailyLine();
+  OWNER=c[0].phone; $('gate').hidden=true; $('app').hidden=false; $('welcome').hidden=false; $('foot').hidden=false; $('daily').textContent=dailyLine();
   await load(); setInterval(load,60000);
 }
 async function load(){
@@ -457,6 +506,28 @@ $('sendlink').onclick=async()=>{const email=$('em').value.trim(); if(!email) ret
 $('verify').onclick=async()=>{const {error}=await sb.auth.verifyOtp({email:$('em').value.trim(),token:$('code').value.trim(),type:'email'});
   if(error) $('gmsg').textContent=error.message;};
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('top',scrollY<40),{passive:true});document.querySelector('header').classList.add('top');
+/* drifting pollen / fireflies */
+(function(){const c=document.getElementById('motes');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const x=c.getContext('2d');let W,H,P=[];const dpr=Math.min(devicePixelRatio||1,2);
+ function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}
+ size();addEventListener('resize',size);
+ const N=innerWidth<700?34:70;
+ for(let i=0;i<N;i++)P.push(spawn(true));
+ function spawn(any){return{x:Math.random()*W,y:any?Math.random()*H:-10*dpr,r:(Math.random()*1.8+.6)*dpr,vy:(Math.random()*.25+.08)*dpr,vx:(Math.random()-.5)*.15*dpr,
+   ph:Math.random()*6.28,sp:Math.random()*.02+.006,a:Math.random()*.5+.35,hue:Math.random()}}
+ function col(p,dark){if(dark)return p.hue<.5?`rgba(150,220,255,`:p.hue<.8?`rgba(255,150,230,`:`rgba(255,230,150,`;
+   return p.hue<.5?`rgba(255,255,255,`:p.hue<.8?`rgba(255,182,225,`:`rgba(255,226,150,`}
+ function tick(){const dark=document.documentElement.dataset.theme==='dark';x.clearRect(0,0,W,H);
+  for(const p of P){p.ph+=p.sp;p.y+=p.vy;p.x+=p.vx+Math.sin(p.ph)*.35*dpr;
+   const tw=dark?(.55+.45*Math.sin(p.ph*3)):1, a=p.a*tw;
+   const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);const cc=col(p,dark);
+   g.addColorStop(0,cc+a+')');g.addColorStop(.35,cc+(a*.45)+')');g.addColorStop(1,cc+'0)');
+   x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.283);x.fill();
+   if(p.y>H+20||p.x<-30||p.x>W+30)Object.assign(p,spawn(false),{x:Math.random()*W});}
+  requestAnimationFrame(tick)}
+ tick();})();
+document.getElementById('fTheme')&&document.getElementById('fTheme').addEventListener('click',e=>{e.preventDefault();setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',1)});
+document.getElementById('yr').textContent=new Date().getFullYear();
 boot();
 </script>
 </body>
