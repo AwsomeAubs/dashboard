@@ -778,6 +778,16 @@ body::before{
 #panel .btn.dgr{color:#fff;background:#ff453a;border-color:#ff453a}
 #panel .ps.on .pn{background:#0a84ff;border-color:#0a84ff;color:#fff}
 #panel .ps.cur .pn{box-shadow:0 0 0 4px rgba(10,132,255,.25)}
+
+/* ═══ SIDEBAR ARCHIVE / DELETE BUTTONS ═══ */
+.sb-acts{display:inline-flex;gap:2px;opacity:0;transition:opacity .15s;flex:none}
+.sb-sechead:hover .sb-acts,.sb-item:hover .sb-acts,.sb-acts:focus-within{opacity:1}
+.sb-act{border:0;background:none;padding:2px 4px;border-radius:6px;cursor:pointer;font-size:12px;line-height:1.2}
+.sb-act:hover{background:rgba(120,120,128,.22)}
+.sb-act.del:hover{background:rgba(255,69,58,.22)}
+.arch-row{flex-wrap:wrap}
+.arch-kids{margin:-4px 0 8px 36px;display:flex;flex-direction:column;gap:4px}
+.arch-kid{display:flex;gap:8px;align-items:center;font-size:calc(13px * var(--txs));opacity:.85}
 </style>
 
 </head>
@@ -1521,6 +1531,7 @@ function migrate(o){
     }))
   }));
   o.archivedTasks = o.archivedTasks || [];
+  o.archSecs = o.archSecs || [];
   o.collapsed = o.collapsed || [];
   o.accent = o.accent || 'slate';
   o.hideEmpty = o.hideEmpty!==false;
@@ -1609,6 +1620,10 @@ function buildSidebar(filter){
           <span class="sb-secname">${escH(s.n)}</span>
           ${st.over?`<span class="flagpill">${st.over}</span>`
             :(closed&&st.flags?`<span class="flagpill muted">${st.flags}</span>`:'')}
+          <span class="sb-acts">
+            <button class="sb-act" title="Archive this section" onclick="event.stopPropagation();archiveSec('${jsq(s.n)}')">📦</button>
+            <button class="sb-act del" title="Delete this section" onclick="event.stopPropagation();deleteSec('${jsq(s.n)}')">🗑</button>
+          </span>
         </div>
         <div class="sb-items" data-sec="${escH(s.n)}">`;
       for(const p of projs){
@@ -1621,6 +1636,10 @@ function buildSidebar(filter){
             <span class="sb-ic">${escH(p.icon)}</span>
             <span class="sb-nm">${escH(p.name)}</span>
             ${due?`<span class="flagpill" title="No update in ${projDaysQuiet(p)??'—'} days">◉</span>`:''}
+            <span class="sb-acts">
+              <button class="sb-act" title="Archive this project" onclick="event.stopPropagation();archiveProj('${p.id}')">📦</button>
+              <button class="sb-act del" title="Delete this project" onclick="event.stopPropagation();deleteProj('${p.id}')">🗑</button>
+            </span>
             ${ps.over?`<span class="flagpill">${ps.over}</span>`:`<span class="sb-ct">${ps.n}</span>`}
           </div>`;
       }
@@ -1640,7 +1659,7 @@ function buildSidebar(filter){
   const eyes = list.filter(x=>needsEye(x.t)).length;
   const tc = document.getElementById('tabcnt');
   tc.textContent = eyes; tc.classList.toggle('zero', eyes===0);
-  document.getElementById('archn').textContent = S.archivedTasks.length;
+  document.getElementById('archn').textContent = S.P.filter(p=>p.arch && !S.archSecs.some(a=>a.pids.includes(p.id))).length + S.archSecs.length + S.archivedTasks.length;
   paintCheckins();
 }
 /* ═══ RE-RANK PROJECTS BY DRAGGING ═════════════════════════
@@ -2947,12 +2966,20 @@ function archiveProj(pid){
 
 /* ═══ ARCHIVE ═══════════════════════════════════════════════ */
 function openArchive(){
-  const ap=S.P.filter(p=>p.arch);
+  const inSec=new Set(S.archSecs.flatMap(a=>a.pids));
+  const ap=S.P.filter(p=>p.arch && !inSec.has(p.id));
   let h='';
   h += `<div class="fld"><label>Archived projects (${ap.length})</label>${
     ap.length? ap.map(p=>`<div class="arch-row"><span>${escH(p.icon)}</span>
       <span class="anm">${escH(p.name)} · ${p.tasks.length} tasks</span>
-      <button class="btn" onclick="restoreProj('${p.id}')">Restore</button></div>`).join('')
+      <button class="btn" onclick="restoreProj('${p.id}')">Restore</button><button class="btn dgr" onclick="deleteProj('${p.id}')">Delete</button></div>`).join('')
+    : '<div class="hint">None.</div>'}</div>`;
+  h += `<div class="fld"><label>Archived sections (${S.archSecs.length})</label>${
+    S.archSecs.length? S.archSecs.map((a,i)=>`<div class="arch-row"><span>▦</span>
+      <span class="anm">${escH(a.sec.n)} · ${a.pids.length} project(s)</span>
+      <button class="btn" onclick="restoreSec(${i})">Restore</button>
+      <button class="btn dgr" onclick="deleteArchSec(${i})">Delete</button></div>
+      <div class="arch-kids">${a.pids.map(pid=>{const q=S.P.find(x=>x.id===pid);return q?`<div class="arch-kid"><span>${escH(q.icon)}</span><span class="anm">${escH(q.name)} · ${q.tasks.length} tasks</span></div>`:''}).join('')}</div>`).join('')
     : '<div class="hint">None.</div>'}</div>`;
   h += `<div class="fld"><label>Archived tasks (${S.archivedTasks.length})</label>${
     S.archivedTasks.length? S.archivedTasks.map((a,i)=>`<div class="arch-row">
@@ -2972,6 +2999,69 @@ function restoreTask(i){
   pushUndo('restoring a task');
   p.tasks.push(a.t); S.archivedTasks.splice(i,1);
   save(); renderAll(); openArchive(); toast('Restored to '+p.name);
+}
+
+/* ═══ ARCHIVE / DELETE — projects and sections ══════════════ */
+function archiveSec(name){
+  const sec=S.sections.find(x=>x.n===name); if(!sec) return;
+  const pids=S.P.filter(p=>p.sec===name && !p.arch).map(p=>p.id);
+  askConfirm('Archive this section?',
+    `"${name}" and its ${pids.length} project(s) leave the board. You can restore them from the archive.`, ()=>{
+    pushUndo('archiving a section');
+    S.P.forEach(p=>{ if(pids.includes(p.id)) p.arch=true; });
+    S.archSecs.push({sec:{n:sec.n,tier:sec.tier}, pids, collapsed:S.collapsed.includes(name)});
+    S.sections = S.sections.filter(x=>x!==sec);
+    S.collapsed = S.collapsed.filter(n=>n!==name);
+    if(pids.includes(active)) active='all';
+    save(); renderAll(); toast('📦 Section archived');
+  });
+}
+function restoreSec(i){
+  const a=S.archSecs[i]; if(!a) return;
+  pushUndo('restoring a section');
+  S.sections.push({n:a.sec.n, tier:a.sec.tier});
+  if(a.collapsed) S.collapsed.push(a.sec.n);
+  S.P.forEach(p=>{ if(a.pids.includes(p.id)) p.arch=false; });
+  S.archSecs.splice(i,1);
+  save(); renderAll(); openArchive(); toast('Section restored');
+}
+function deleteProj(pid){
+  const p=S.P.find(x=>x.id===pid); if(!p) return;
+  askConfirm('Delete this project permanently?',
+    `"${p.name}" and its ${p.tasks.length} task(s) will be removed. Ctrl+Z can undo this for now.`, ()=>{
+    pushUndo('deleting a project');
+    S.P.splice(S.P.indexOf(p),1);
+    if(active===pid) active='all';
+    save(); renderAll(); toast('Project deleted — Ctrl+Z to undo');
+    if(document.getElementById('archm').classList.contains('open')) openArchive();
+  });
+}
+function removeProjects(pids){
+  for(let i=S.P.length-1;i>=0;i--) if(pids.includes(S.P[i].id)) S.P.splice(i,1);
+  if(pids.includes(active)) active='all';
+}
+function deleteSec(name){
+  const sec=S.sections.find(x=>x.n===name); if(!sec) return;
+  const projs=S.P.filter(p=>p.sec===name);
+  const tasks=projs.reduce((n,p)=>n+p.tasks.length,0);
+  askConfirm('Delete this section permanently?',
+    `"${name}" with ${projs.length} project(s) and ${tasks} task(s) will be removed. Ctrl+Z can undo this for now.`, ()=>{
+    pushUndo('deleting a section');
+    removeProjects(projs.map(p=>p.id));
+    S.sections = S.sections.filter(x=>x!==sec);
+    S.collapsed = S.collapsed.filter(n=>n!==name);
+    save(); renderAll(); toast('Section deleted — Ctrl+Z to undo');
+  });
+}
+function deleteArchSec(i){
+  const a=S.archSecs[i]; if(!a) return;
+  askConfirm('Delete this archived section?',
+    `"${a.sec.n}" with ${a.pids.length} project(s) will be removed for good. Ctrl+Z can undo this for now.`, ()=>{
+    pushUndo('deleting an archived section');
+    removeProjects(a.pids);
+    S.archSecs.splice(i,1);
+    save(); renderAll(); openArchive(); toast('Deleted — Ctrl+Z to undo');
+  });
 }
 
 /* ═══ SNAPSHOTS ═════════════════════════════════════════════ */
