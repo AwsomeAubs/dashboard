@@ -788,6 +788,52 @@ body::before{
 .arch-row{flex-wrap:wrap}
 .arch-kids{margin:-4px 0 8px 36px;display:flex;flex-direction:column;gap:4px}
 .arch-kid{display:flex;gap:8px;align-items:center;font-size:calc(13px * var(--txs));opacity:.85}
+
+/* ═══ YEAR SWITCH (2026 | 2027) ═══ */
+.yrsw{display:inline-flex;gap:2px;background:rgba(120,120,128,.16);border-radius:10px;padding:3px;margin-left:10px}
+.yrsw a{font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;color:var(--tx2);text-decoration:none}
+.yrsw a.on{background:var(--glass2,var(--s1));color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+
+/* ═══ TOP BAR — grouped, Apple/Tesla-style ═══ */
+#top{display:flex;align-items:center;gap:16px;padding:8px 14px;min-height:56px}
+.tb-left{display:flex;align-items:center;gap:10px;flex:none}
+.tb-mid{display:flex;align-items:center;gap:12px;flex:1;min-width:0;justify-content:center}
+.tb-right{display:flex;align-items:center;gap:6px;flex:none}
+.tb-mid .vtabs{flex:none}
+.tb-search{position:relative;display:flex;align-items:center;width:min(300px,28vw)}
+.tb-search svg{position:absolute;left:10px;width:15px;height:15px;fill:none;stroke:var(--tx3);stroke-width:2;stroke-linecap:round}
+.tb-search input{width:100%;padding:7px 12px 7px 32px;border-radius:10px;border:1px solid var(--glassline);background:rgba(120,120,128,.14);color:var(--tx);font-size:calc(13.5px * var(--txs))}
+.tb-search input:focus{outline:none;border-color:var(--ac);background:rgba(120,120,128,.2)}
+.tb-primary{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:7px 14px;background:var(--ac);color:#fff;font-weight:600;font-size:calc(13.5px * var(--txs));cursor:pointer;margin-right:4px}
+.tb-primary svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.tb-primary:hover{filter:brightness(1.08)}
+.tb-ic{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;border:0;background:transparent;color:var(--tx);cursor:pointer}
+.tb-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tb-ic .fillc,.tb-drop .fillc{fill:currentColor;stroke:none}
+.tb-ic:hover{background:rgba(120,120,128,.16)}
+.tb-ic:disabled{opacity:.35;cursor:default;background:none}
+.tb-badge{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--ac);color:#fff;font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+.tb-badge:empty{display:none}
+.tb-badge.red{background:var(--red,#ff453a)}
+#chkbtn .tb-badge.red:empty{display:none}
+.tb-more{position:relative}
+.tb-drop{position:absolute;right:0;top:calc(100% + 8px);width:250px;padding:6px;border-radius:14px;background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--glassline);box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;z-index:90}
+.tb-drop.open{display:block}
+.tb-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;color:var(--tx);font:inherit;font-size:calc(13.5px * var(--txs));cursor:pointer;text-align:left}
+.tb-row:hover{background:rgba(120,120,128,.16)}
+.tb-row svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--tx2)}
+.tb-row .tb-badge{position:static;margin-left:auto;background:var(--ac)}
+.tb-row .tb-badge:empty{display:none}
+.tb-sep{height:1px;background:var(--glassline);margin:6px 4px}
+.tb-colors{display:flex;align-items:center;gap:10px;padding:6px 10px 8px}
+.tb-lbl{font-size:calc(12px * var(--txs));color:var(--tx3);font-weight:600}
+.tb-colors #mood{display:flex;gap:8px;flex-wrap:wrap}
+.tb-acct{display:flex;align-items:center;gap:6px;margin-left:8px;font-size:calc(12px * var(--txs));color:var(--tx2)}
+.tb-acct span{padding:5px 10px;border-radius:999px;background:rgba(120,120,128,.14);cursor:pointer;white-space:nowrap}
+.tb-acct span:hover{background:rgba(120,120,128,.24)}
+#top #search{padding-left:32px!important}
+.tb-colors{flex-wrap:wrap;max-width:230px}
+@media (max-width:1100px){.tb-search{width:180px}.tb-acct #syncpill{display:none}}
 </style>
 
 </head>
@@ -796,26 +842,51 @@ body::before{
 
   <!-- ══ TOPBAR ══ -->
   <header id="top">
-    <div class="brand"><b>AwesomeAubs</b><span>2026</span></div>
-    <div class="vtabs">
-      <button class="vtab on" data-view="week" onclick="setView('week')">This Week <span class="cnt zero" id="tabcnt">0</span></button>
-      <button class="vtab" data-view="board" onclick="setView('board')">Board</button>
+    <div class="tb-left">
+      <div class="brand"><b>AwesomeAubs</b><span id="yr">2026</span></div>
+      <nav class="yrsw" aria-label="Plan year"><a href="?y=2026" data-y="2026">2026</a><a href="?y=2027" data-y="2027">2027</a></nav>
     </div>
-    <div class="spacer"></div>
-    <input id="search" placeholder="Search tasks…" oninput="onSearch(this.value)" autocomplete="off">
-    <button class="tbtn" onclick="openQuickAdd()" title="Quick add (N)">＋ Add</button>
-    <div class="divider"></div>
-    <button class="tbtn undo" id="undobtn" onclick="undo()" title="Nothing to undo yet" disabled>↶ Undo <span id="undon"></span></button>
-    <button class="tbtn chk" id="chkbtn" onclick="openCheckins()" title="Projects due a check-in">◉ Check-ins <span id="chkn"></span></button>
-    <button class="tbtn" onclick="openArchive()" title="Archive">📦 <span id="archn">0</span></button>
-    <button class="tbtn" onclick="openSnaps()" title="Daily snapshots">🕐</button>
-    <button class="tbtn" onclick="exportFile()" title="Download a copy with today's data baked in">⬇</button>
-    <div class="divider"></div>
-    <div id="mood"></div>
-    <button class="tbtn" onclick="toggleTheme()" id="themebtn" title="Light / dark">◐</button>
-    <div class="divider"></div>
-    <span id="whopill" onclick="openAccount()">👤 Signed out</span>
-    <span id="syncpill" onclick="openAccount()">☁ …</span>
+
+    <div class="tb-mid">
+      <div class="vtabs" role="tablist">
+        <button class="vtab on" data-view="week" onclick="setView('week')" role="tab">This Week <span class="cnt zero" id="tabcnt">0</span></button>
+        <button class="vtab" data-view="board" onclick="setView('board')" role="tab">Board</button>
+      </div>
+      <label class="tb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search" placeholder="Search tasks" oninput="onSearch(this.value)" autocomplete="off"></label>
+    </div>
+
+    <div class="tb-right">
+      <button class="tb-primary" onclick="openQuickAdd()" title="Quick add (N)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New</span></button>
+      <button class="tb-ic" id="undobtn" onclick="undo()" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+        <i class="tb-badge" id="undon"></i></button>
+      <button class="tb-ic" id="chkbtn" onclick="openCheckins()" title="Projects due a check-in" aria-label="Check-ins">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" class="fillc"/></svg>
+        <i class="tb-badge red" id="chkn"></i></button>
+      <div class="tb-more" id="morewrap">
+        <button class="tb-ic" onclick="toggleMore(event)" title="More" aria-label="More" aria-haspopup="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" class="fillc"/><circle cx="12" cy="12" r="1.6" class="fillc"/><circle cx="19" cy="12" r="1.6" class="fillc"/></svg></button>
+        <div class="tb-drop" id="moredrop" role="menu">
+          <button class="tb-row" onclick="openArchive();closeMore()" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>
+            <span>Archive</span><i class="tb-badge" id="archn">0</i></button>
+          <button class="tb-row" onclick="openSnaps();closeMore()" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Snapshots</span></button>
+          <button class="tb-row" onclick="exportFile();closeMore()" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span>Download a copy</span></button>
+          <button class="tb-row" onclick="toggleTheme();closeMore()" id="themebtn" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" class="fillc"/></svg><span>Light / dark</span></button>
+          <div class="tb-sep"></div>
+          <div class="tb-colors"><span class="tb-lbl">Colour</span><div id="mood"></div></div>
+        </div>
+      </div>
+      <div class="tb-acct">
+        <span id="whopill" onclick="openAccount()">Signed out</span>
+        <span id="syncpill" onclick="openAccount()">…</span>
+      </div>
+    </div>
   </header>
 
   <div id="body">
@@ -1016,8 +1087,11 @@ body::before{
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── CONSTANTS ───────────────────────────────────────────────── */
-const DAYS = 364;                          // Mon 5 Jan 2026 → Sun 3 Jan 2027
-const EPOCH = new Date(2026, 0, 5);
+// One app, two years. ?y=2027 opens the 2027 plan; 2026 is the default.
+const YEAR  = new URLSearchParams(location.search).get('y') === '2027' ? '2027' : '2026';
+const DAYS  = 364;                          // 52 weeks, Monday start
+const EPOCH = (function(){ const d=new Date(+YEAR,0,1); return new Date(+YEAR,0,1+((8-d.getDay())%7)); })();   // first Monday of the year
+const YS    = YEAR==='2026' ? '' : '_'+YEAR;   // 2026 keeps its original keys
 const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const STATUSES = ['Active','Waiting','Done','Parked'];
 const ACCENTS = ['slate','blue','teal','green','amber','rose','violet','sand'];
@@ -1026,8 +1100,8 @@ const ACHEX = {slate:'#7A8699',blue:'#3B82F6',teal:'#14B8A6',green:'#45A557',
 const ZOOMS = [{w:1.6,l:'Year'},{w:3,l:'Quarter'},{w:5.5,l:'Month'},
                {w:11,l:'Week'},{w:17,l:'All days'},{w:26,l:'Day'}];
 const DAYLBL = 15;   // below this a day column is too narrow for a date
-const LS_STATE='aa2026_v2', LS_WHO='aa2026_who',
-      LS_SNAP='aa2026_snaps', LS_UI='aa2026_ui';
+const LS_STATE='aa2026_v2'+YS, LS_WHO='aa2026_who'+YS,
+      LS_SNAP='aa2026_snaps'+YS, LS_UI='aa2026_ui'+YS;
 
 /* ── RUNTIME STATE ───────────────────────────────────────────── */
 let S = null;                 // the whole saved state
@@ -1288,7 +1362,7 @@ function loadUI(){
 ───────────────────────────────────────────────────────────── */
 const SB_URL  = 'https://zwqjywptbmtjizrjoqra.supabase.co';
 const SB_KEY   = 'sb_publishable_yYaUwfFHCKHYdP5PlmQlXg_PxSHRFf0';
-const SLUG     = 'awesomeaubs_2026';
+const SLUG     = YEAR==='2026' ? 'awesomeaubs_2026' : 'awesomeaubs_'+YEAR;
 
 let sb = null;              // supabase client
 let SESSION = null;         // current session, or null
@@ -1422,7 +1496,7 @@ async function cloudSave(){
     /* No row yet — create it. */
     if(boardVersion == null){
       const {data, error} = await c.from('boards')
-        .insert({slug:SLUG, title:'AwesomeAubs 2026', state:payload,
+        .insert({slug:SLUG, title:'AwesomeAubs '+YEAR, state:payload,
                  updated_by: payload.updated_by})
         .select('version').maybeSingle();
       if(error) throw error;
@@ -1536,6 +1610,13 @@ function migrate(o){
   o.accent = o.accent || 'slate';
   o.hideEmpty = o.hideEmpty!==false;
   return o;
+}
+
+/* A new year starts from the same sections, with no dates or projects. */
+function seedYear(){
+  const base = JSON.parse(JSON.stringify(__baked));
+  return migrate({ v:2, sections:base.sections.map(x=>({n:x.n,tier:x.tier})), P:[],
+    archivedTasks:[], archSecs:[], collapsed:[], accent:'slate', hideEmpty:true });
 }
 
 /* ── TOAST ───────────────────────────────────────────────────── */
@@ -3300,12 +3381,17 @@ document.querySelectorAll('#ns-tier .seg').forEach(b=>{
 });
 
 /* ═══ INIT ══════════════════════════════════════════════════ */
+function toggleMore(e){ e.stopPropagation(); document.getElementById('moredrop').classList.toggle('open'); }
+function closeMore(){ document.getElementById('moredrop').classList.remove('open'); }
+document.addEventListener('click', e=>{ if(!e.target.closest('#morewrap')) closeMore(); });
 (async function init(){
   loadUI();
   applyTextScale();
 
   // Local copy first so the board paints immediately, then the cloud.
-  S = migrate(loadLocal() || JSON.parse(JSON.stringify(__baked)));
+  S = migrate(loadLocal() || (YEAR==='2026' ? JSON.parse(JSON.stringify(__baked)) : seedYear()));
+  document.getElementById('yr').textContent = YEAR;
+  document.querySelectorAll('.yrsw a').forEach(a=>a.classList.toggle('on', a.dataset.y===YEAR));
   document.documentElement.dataset.accent = S.accent;
   if(active!=='all' && !S.P.some(p=>p.id===active)) active='all';
   dayW = ZOOMS[zi].w;
