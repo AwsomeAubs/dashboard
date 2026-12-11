@@ -834,6 +834,12 @@ body::before{
 #top #search{padding-left:32px!important}
 .tb-colors{flex-wrap:wrap;max-width:230px}
 @media (max-width:1100px){.tb-search{width:180px}.tb-acct #syncpill{display:none}}
+
+/* ═══ TOP BAR — floating glass with shadow ═══ */
+#top{position:relative;z-index:50;margin:10px 12px 6px!important;border-radius:18px!important;
+  background:var(--glass)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;backdrop-filter:blur(28px) saturate(180%)!important;
+  border:1px solid var(--glassline)!important;box-shadow:0 10px 30px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.10)!important;}
+#top .tb-drop{box-shadow:0 22px 56px rgba(0,0,0,.32),0 4px 12px rgba(0,0,0,.14)}
 </style>
 
 </head>
@@ -878,6 +884,8 @@ body::before{
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg><span>Download a copy</span></button>
           <button class="tb-row" onclick="toggleTheme();closeMore()" id="themebtn" role="menuitem">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" class="fillc"/></svg><span>Light / dark</span></button>
+          <button class="tb-row" onclick="setStartYear();closeMore()" role="menuitem">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="startlbl">Opens on 2026</span></button>
           <div class="tb-sep"></div>
           <div class="tb-colors"><span class="tb-lbl">Colour</span><div id="mood"></div></div>
         </div>
@@ -1088,7 +1096,10 @@ body::before{
 
 /* ── CONSTANTS ───────────────────────────────────────────────── */
 // One app, two years. ?y=2027 opens the 2027 plan; 2026 is the default.
-const YEAR  = new URLSearchParams(location.search).get('y') === '2027' ? '2027' : '2026';
+const YEAR  = (function(){
+  const y = new URLSearchParams(location.search).get('y') || localStorage.getItem('aa_startyear') || '2026';
+  return y === '2027' ? '2027' : '2026';
+})();
 const DAYS  = 364;                          // 52 weeks, Monday start
 const EPOCH = (function(){ const d=new Date(+YEAR,0,1); return new Date(+YEAR,0,1+((8-d.getDay())%7)); })();   // first Monday of the year
 const YS    = YEAR==='2026' ? '' : '_'+YEAR;   // 2026 keeps its original keys
@@ -3382,6 +3393,13 @@ document.querySelectorAll('#ns-tier .seg').forEach(b=>{
 
 /* ═══ INIT ══════════════════════════════════════════════════ */
 function toggleMore(e){ e.stopPropagation(); document.getElementById('moredrop').classList.toggle('open'); }
+function setStartYear(){
+  const cur = localStorage.getItem('aa_startyear') || '2026';
+  const nxt = cur === '2026' ? '2027' : '2026';
+  localStorage.setItem('aa_startyear', nxt);
+  document.getElementById('startlbl').textContent = 'Opens on ' + nxt;
+  toast('This device now opens on ' + nxt);
+}
 function closeMore(){ document.getElementById('moredrop').classList.remove('open'); }
 document.addEventListener('click', e=>{ if(!e.target.closest('#morewrap')) closeMore(); });
 (async function init(){
@@ -3391,6 +3409,7 @@ document.addEventListener('click', e=>{ if(!e.target.closest('#morewrap')) close
   // Local copy first so the board paints immediately, then the cloud.
   S = migrate(loadLocal() || (YEAR==='2026' ? JSON.parse(JSON.stringify(__baked)) : seedYear()));
   document.getElementById('yr').textContent = YEAR;
+  document.getElementById('startlbl').textContent = 'Opens on ' + (localStorage.getItem('aa_startyear') || '2026');
   document.querySelectorAll('.yrsw a').forEach(a=>a.classList.toggle('on', a.dataset.y===YEAR));
   document.documentElement.dataset.accent = S.accent;
   if(active!=='all' && !S.P.some(p=>p.id===active)) active='all';
