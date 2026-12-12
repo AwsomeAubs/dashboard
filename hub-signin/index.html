@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Campaign Hub</title>
+<style>
+  :root { --bg:#0d1420; --card:#17212f; --ink:#e8edf5; --muted:#8c99ad; --accent:#7c5cff; --gold:#f7cb70; --line:#243045; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line); }
+  h1 { font-size:18px; margin:0; }
+  main { max-width:880px; margin:0 auto; padding:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:#0f1724; color:var(--ink); font-size:15px; }
+  button { padding:10px 16px; border-radius:8px; border:0; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; font-size:14px; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--muted); }
+  .row { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--gold); flex:0 0 auto; }
+  .when { width:150px; color:var(--muted); font-size:13px; flex:0 0 auto; }
+  .name { flex:1; }
+  .muted { color:var(--muted); font-size:13px; }
+  .msg { min-height:20px; font-size:13px; color:var(--muted); margin-top:10px; }
+  .hidden { display:none !important; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:22px 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Campaign Hub</h1>
+  <button id="signout" class="ghost hidden">Sign out</button>
+</header>
+
+<main>
+  <section id="login" class="card hidden">
+    <p class="muted">Sign in with your email. We send you a one-time link. Only approved board members can open the hub.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <div style="margin-top:12px"><button id="send">Send sign-in link</button></div>
+    <div id="loginMsg" class="msg"></div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div id="content"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  // Public values only. Access is enforced by row-level security on hub_data, not by this page.
+  const SUPABASE_URL = 'https://zwqjywptbmtjizrjoqra.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_yYaUwfFHCKHYdP5PlmQlXg_PxSHRFf0';
+  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  function show(which) {
+    $('login').classList.toggle('hidden', which !== 'login');
+    $('app').classList.toggle('hidden', which !== 'app');
+    $('signout').classList.toggle('hidden', which !== 'app');
+  }
+
+  async function loadHub() {
+    const { data, error } = await sb.from('hub_data').select('payload').eq('id', 'campaigns').maybeSingle();
+    if (error) { $('content').innerHTML = '<div class="card">Could not load the hub. ' + esc(error.message) + '</div>'; return; }
+    if (!data) { $('content').innerHTML = '<div class="card muted">No campaign data yet.</div>'; return; }
+    const items = (data.payload && data.payload.items) || [];
+    const byMonth = {};
+    items.slice().sort((a, b) => a.start.localeCompare(b.start)).forEach(it => {
+      const key = new Date(it.start + 'T00:00:00').toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+      (byMonth[key] = byMonth[key] || []).push(it);
+    });
+    let html = '';
+    Object.keys(byMonth).forEach(m => {
+      html += '<h2>' + esc(m) + '</h2><div class="card">';
+      byMonth[m].forEach(it => {
+        const range = it.end && it.end !== it.start ? fmt(it.start) + ' to ' + fmt(it.end) : fmt(it.start);
+        html += '<div class="row"><span class="dot"></span><span class="when">' + esc(range) + '</span><span class="name">' + esc(it.name) + '</span></div>';
+      });
+      html += '</div>';
+    });
+    $('content').innerHTML = html || '<div class="card muted">No items.</div>';
+  }
+
+  async function route() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { show('login'); return; }
+    // Confirm this account is a board member; otherwise the data query returns nothing.
+    show('app');
+    await loadHub();
+  }
+
+  $('send').addEventListener('click', async () => {
+    const email = $('email').value.trim();
+    if (!email) { $('loginMsg').textContent = 'Enter your email.'; return; }
+    $('loginMsg').textContent = 'Sending…';
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.href.split('#')[0] } });
+    $('loginMsg').textContent = error ? 'Could not send: ' + error.message : 'Check your email for the sign-in link.';
+  });
+
+  $('signout').addEventListener('click', async () => { await sb.auth.signOut(); route(); });
+
+  sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') route(); });
+  route();
+})();
+</script>
+</body>
+</html>
